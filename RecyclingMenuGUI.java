@@ -66,7 +66,7 @@ public class RecyclingMenuGUI extends javax.swing.JFrame {
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblTitle.setText("Recycling Record");
 
-        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/logo123.png"))); // NOI18N
+        lblLogo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/recyclingtrackeraa/recyclingLogo.png"))); // NOI18N
 
         jTextPane1.setFont(new java.awt.Font("Serif", 0, 14)); // NOI18N
         jTextPane1.setText("This section of application is for Recycling.\nthe residents of our city will be able to track\ntheir Recycling habits.\nThis application allows resident to track\nthier old recyling records, while allowing \nthem to add new ones and delete old \ntrackings.");
