@@ -5,6 +5,14 @@
 package recyclingtrackeraa;
 
 import javax.swing.JOptionPane;
+// I have used help from webiste called oracle for better understunding and inspiration for date and time formatting
+// oracle date and time formatter
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+// on the same webister oracle I would help on how to use resover
+//oracle resolver
+import java.time.format.ResolverStyle;
 
 /**
  *
@@ -20,6 +28,12 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
     public AddRecyclingGUI() {
         initComponents();
         getContentPane().setBackground(new java.awt.Color(179,229,252));
+        
+        // adding placeholders here
+        addPlaceholder(txtDetail, "e.g. Newsapaper or bottle");
+        addPlaceholder(txtWeight, " e.g. 2.5 kg ");
+        addPlaceholder(txtDate, "dd-mm-yyyy");
+       
         
     }
 
@@ -82,12 +96,9 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
-        txtDetail.setText("newspapers/bottle");
         txtDetail.addActionListener(this::txtDetailActionPerformed);
 
-        txtWeight.setText("e.g. 2.0");
-
-        txtDate.setText("dd-mm-yy");
+        txtDate.addActionListener(this::txtDateActionPerformed);
 
         comboPP.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         comboPP.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Paper", "Plastic" }));
@@ -222,6 +233,15 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
               JOptionPane.showMessageDialog(this, "Please enter a valid recycling informations!!!");
               return;
           }
+          try{
+          DateTimeFormatter format = DateTimeFormatter.ofPattern("dd-MM-uuuu").withResolverStyle(ResolverStyle.STRICT);
+          
+          LocalDate.parse(date,format);
+          
+      }catch(DateTimeParseException e){
+          JOptionPane.showMessageDialog(this, "Please enter a valid date in form of dd-mm-yyyy!!!");
+          return;
+      }
           RecyclingManager Manager = RecyclingMenuGUI.getManager();
           
           // this generate id that is not already used
@@ -246,7 +266,7 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
       }
           Manager.addRecord(record);
           
-          JOptionPane.showMessageDialog(this, "Recyclign record is saved!Record Id: " + recordId);
+          
           if(!Manager.SaveToFile()){
               Manager.deleteRecord(recordId);
               JOptionPane.showMessageDialog(this, "Errror saving to file");
@@ -264,8 +284,39 @@ public class AddRecyclingGUI extends javax.swing.JFrame {
       }catch(NumberFormatException e){
           JOptionPane.showMessageDialog(this, "Please enter a valid weight!!");
       }
+      // validates the date format
+      
     }//GEN-LAST:event_btnSavedRecActionPerformed
 
+    private void txtDateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtDateActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtDateActionPerformed
+    // this method make placeholder for my date,weight,materil
+    public static void addPlaceholder(javax.swing.JTextField field,String placeholder){
+        field.setText(placeholder);
+        field.setForeground(java.awt.Color.GRAY);
+        
+        field.addFocusListener(new java.awt.event.FocusAdapter() {
+            
+            @Override
+            public void focusGained(java.awt.event.FocusEvent e){
+                if(field.getText().equals(placeholder)){
+                    field.setText("");
+                    field.setForeground(java.awt.Color.BLACK);
+                }
+            }
+            @Override
+            public void focusLost(java.awt.event.FocusEvent e){
+                // checks if fiel is left empty
+                if(field.getText().trim().isEmpty()){
+                    // brings bakc placeholder text
+                    field.setText(placeholder);
+                    field.setForeground(java.awt.Color.GRAY);
+            }
+            }
+        });
+        
+    }
     /**
      * @param args the command line arguments
      */

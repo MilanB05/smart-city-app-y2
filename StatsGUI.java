@@ -20,6 +20,7 @@ public class StatsGUI extends javax.swing.JFrame {
         initComponents();
         loadStats();
         getContentPane().setBackground(new java.awt.Color(179,229,252));
+        // sets background color for each of the panes
         panelPlastic.setBackground(new java.awt.Color(240,240,240));
         panelPaper.setBackground(new java.awt.Color(240,240,240));
         panelTotal.setBackground(new java.awt.Color(240,240,240));
@@ -121,6 +122,7 @@ public class StatsGUI extends javax.swing.JFrame {
         btnBack.setText("Back");
         btnBack.addActionListener(this::btnBackActionPerformed);
 
+        panelBreakdown.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
         panelBreakdown.setForeground(new java.awt.Color(255, 255, 255));
 
         lblBreakdown.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -170,36 +172,20 @@ public class StatsGUI extends javax.swing.JFrame {
                 .addComponent(lblPaper2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(paperProgress, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(7, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        panelPaper.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(255, 255, 255), null, null));
+        panelPaper.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         lblPaper.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblPaper.setText("Total Paper Recycled");
+        panelPaper.add(lblPaper, new org.netbeans.lib.awtextra.AbsoluteConstraints(36, 2, 123, 24));
 
-        lblPaperTotal.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblPaperTotal.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+        panelPaper.add(lblPaperTotal, new org.netbeans.lib.awtextra.AbsoluteConstraints(130, 50, 90, -1));
 
-        javax.swing.GroupLayout panelPaperLayout = new javax.swing.GroupLayout(panelPaper);
-        panelPaper.setLayout(panelPaperLayout);
-        panelPaperLayout.setHorizontalGroup(
-            panelPaperLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelPaperLayout.createSequentialGroup()
-                .addGroup(panelPaperLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(panelPaperLayout.createSequentialGroup()
-                        .addGap(128, 128, 128)
-                        .addComponent(lblPaperTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 90, javax.swing.GroupLayout.PREFERRED_SIZE))
-                    .addGroup(panelPaperLayout.createSequentialGroup()
-                        .addGap(34, 34, 34)
-                        .addComponent(lblPaper, javax.swing.GroupLayout.PREFERRED_SIZE, 123, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(0, 0, Short.MAX_VALUE))
-        );
-        panelPaperLayout.setVerticalGroup(
-            panelPaperLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(panelPaperLayout.createSequentialGroup()
-                .addComponent(lblPaper, javax.swing.GroupLayout.PREFERRED_SIZE, 24, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(24, 24, 24)
-                .addComponent(lblPaperTotal)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-        );
+        panelPlastic.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblPlastic.setText("Total Plastic Recycled");
 
@@ -227,6 +213,7 @@ public class StatsGUI extends javax.swing.JFrame {
         );
 
         getContentPane().setBackground(new java.awt.Color(179,229,252));
+        panelRecords.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED));
 
         lblRecords.setText("Total Records ");
 
@@ -253,6 +240,8 @@ public class StatsGUI extends javax.swing.JFrame {
                 .addComponent(lblTotalRec, javax.swing.GroupLayout.PREFERRED_SIZE, 12, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        panelTotal.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, null, new java.awt.Color(255, 255, 255), null, null));
 
         lblWeigthtotal.setText("Total weight Recycled");
 
@@ -298,9 +287,9 @@ public class StatsGUI extends javax.swing.JFrame {
                         .addGap(0, 0, Short.MAX_VALUE))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(67, 67, 67)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                            .addComponent(panelTotal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(panelPaper, javax.swing.GroupLayout.PREFERRED_SIZE, 210, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(panelTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(panelPaper, javax.swing.GroupLayout.PREFERRED_SIZE, 0, Short.MAX_VALUE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 91, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(38, 38, 38)
@@ -324,11 +313,11 @@ public class StatsGUI extends javax.swing.JFrame {
                         .addComponent(jLabel1)
                         .addGap(145, 145, 145))
                     .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 22, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(panelPlastic, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(panelPaper, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 27, Short.MAX_VALUE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 21, Short.MAX_VALUE)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(panelTotal, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                             .addComponent(panelRecords, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))

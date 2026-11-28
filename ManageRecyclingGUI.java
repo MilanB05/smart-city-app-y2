@@ -23,6 +23,9 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
      */
     public ManageRecyclingGUI() {
         initComponents();
+        
+        AddRecyclingGUI.addPlaceholder(txtEnter, "Enter ID");
+        
         DefaultTableCellRenderer Render = new DefaultTableCellRenderer();
         Render.setHorizontalAlignment(SwingConstants.LEFT);
         for(int i = 0; i < tblRecords.getColumnCount(); i++){
@@ -86,7 +89,6 @@ public class ManageRecyclingGUI extends javax.swing.JFrame {
         lblMngRecyRec.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         lblMngRecyRec.setText("Manage Recycling Records");
 
-        txtEnter.setText("Enter ID");
         txtEnter.addFocusListener(new java.awt.event.FocusAdapter() {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 txtEnterFocusGained(evt);

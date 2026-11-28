@@ -58,6 +58,7 @@ public class RecyclingManager {
         }
         return false;
     }
+    // method for calculating total weight
     public double CalculateTotalWeight(){
         double total = 0;
         
@@ -76,7 +77,7 @@ public class RecyclingManager {
             System.out.println(record.toString());
        }
     }
-    
+    // mehtod for saving to file
     public boolean SaveToFile(){
         try(PrintWriter  writer =  new PrintWriter(new FileWriter("RecyclingRecord.txt"))){
             for(RecyclingRecord record: records){
