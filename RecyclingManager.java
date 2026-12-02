@@ -16,7 +16,7 @@ import java.io.FileNotFoundException;
  *
  * @author Home-PC
  */
-public class RecyclingManager {
+public class RecyclingManager implements RecyclingOperations {
     // array stores all recyclign records
     private ArrayList<RecyclingRecord> records;
     
@@ -28,14 +28,17 @@ public class RecyclingManager {
         loadFromFile();
     }
     // adds new record to array
+    @Override
    public void addRecord(RecyclingRecord record){
        records.add(record);
    }
     // return all records
+    @Override
    public ArrayList<RecyclingRecord> getAllRecords(){
        return records;
    }
    
+    @Override
     public RecyclingRecord searchRecord(int recordId){
         for(RecyclingRecord record : records){
             // checks if record Id matches
@@ -49,6 +52,7 @@ public class RecyclingManager {
     return null;
     
 }   // deletes recycling record
+    @Override
     public boolean deleteRecord(int recordId){
         RecyclingRecord record = searchRecord(recordId);
         
@@ -59,6 +63,7 @@ public class RecyclingManager {
         return false;
     }
     // method for calculating total weight
+    @Override
     public double CalculateTotalWeight(){
         double total = 0;
         
